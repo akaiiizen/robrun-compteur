@@ -1,0 +1,15 @@
+name: steam-count
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests && python count.py
+        env:
+          STEAM_APPID: ${{ secrets.STEAM_APPID }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
