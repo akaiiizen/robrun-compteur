@@ -8,6 +8,6 @@ n = requests.get(
 requests.patch(
     f"https://discord.com/api/v10/channels/{os.environ['CHANNEL_ID']}",
     headers={"Authorization": f"Bot {os.environ['DISCORD_TOKEN']}"},
-    json={"topic": f"🎮 Joueurs connectés sur ROB RUN (Steam) : {n}"},
+    json={"name": f"🎮 Joueurs : {n:,}".replace(",", " ")},
     timeout=15,
 ).raise_for_status()
