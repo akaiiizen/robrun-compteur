@@ -12,5 +12,5 @@ r = requests.patch(
     json={"name": f"🎮 Joueurs : {n:,}".replace(",", " ")},
     timeout=15,
 )
-print("Discord :", r.status_code, r.text)
+print("Discord :", r.status_code)
 r.raise_for_status()
