@@ -1,16 +1,13 @@
 import os, requests
 
-n = requests.get(
-    "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/",
-    params={"appid": os.environ["STEAM_APPID"]}, timeout=15
-).json()["response"]["player_count"]
-print("Joueurs Steam :", n)
+H = {"Authorization": f"Bot {os.environ['DISCORD_TOKEN'].strip()}"}
+cid = os.environ["CHANNEL_ID"].strip()
 
-r = requests.patch(
-    f"https://discord.com/api/v10/channels/{os.environ['CHANNEL_ID'].strip()}",
-    headers={"Authorization": f"Bot {os.environ['DISCORD_TOKEN'].strip()}"},
-    json={"name": f"🎮 Joueurs : {n:,}".replace(",", " ")},
-    timeout=15,
-)
-print("Discord :", r.status_code, r.text)
-r.raise_for_status()
+me = requests.get("https://discord.com/api/v10/users/@me", headers=H, timeout=15)
+print("Bot :", me.status_code, me.json().get("username"))
+
+g = requests.get("https://discord.com/api/v10/users/@me/guilds", headers=H, timeout=15)
+print("Serveurs :", [x["name"] for x in g.json()])
+
+c = requests.get(f"https://discord.com/api/v10/channels/{cid}", headers=H, timeout=15)
+print("Salon :", c.status_code, c.text[:200])
